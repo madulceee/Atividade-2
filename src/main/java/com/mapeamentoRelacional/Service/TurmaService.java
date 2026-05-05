@@ -11,6 +11,12 @@ import com.mapeamentoRelacional.Repository.TurmaRepository;
 
 @Service
 public class TurmaService {
+	//Query Method
+	
+	public List<TurmaEntity> buscarAlunosPorCidade (String cidade) {
+	return TurmaRepository.findByCidade (cidade);
+
+	}
 	
 	private final TurmaRepository turmaRepository;
 	

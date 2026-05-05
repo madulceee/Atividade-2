@@ -21,6 +21,13 @@ import com.mapeamentoRelacional.Service.TurmaService;
 public class TurmaController {
 
     private final TurmaService turmaService;
+    
+  //Query Method
+    @GetMapping("/cidade/{cidade}")
+    public ResponseEntity<List<TurmaEntity>> buscarAlunosPorCidade (@PathVariable String cidade) {
+    List<TurmaEntity> alunos = turmaService.buscarAlunosPorCidade (cidade);
+    return ResponseEntity.ok(alunos);
+    }
 
     public TurmaController(TurmaService turmaService) {
         this.turmaService = turmaService;

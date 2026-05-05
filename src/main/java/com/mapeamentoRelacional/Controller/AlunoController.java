@@ -21,6 +21,13 @@ import com.mapeamentoRelacional.Service.AlunoService;
 public class AlunoController {
 
     private final AlunoService alunoService;
+    
+  //Query Method
+    @GetMapping("/cidade/{cidade}")
+    public ResponseEntity<List<AlunoEntity>> buscarAlunosPorCidade (@PathVariable String cidade) {
+    List<AlunoEntity> alunos = alunoService.buscarAlunosPorCidade (cidade);
+    return ResponseEntity.ok(alunos);
+    }
 
     public AlunoController(AlunoService alunoService) {
         this.alunoService = alunoService;
